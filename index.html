@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<!--
+  Hook Coach · Unleash Studio
+  © 2026 Anouk Johannes. Deze tool is voor eigen gebruik van leden.
+  Deel de link niet verder en verkoop hem niet door.
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hook Coach · Unleash Studio</title>
+<meta name="description" content="Zet in tien minuten je eigen Hook Coach op in Claude: van een braindump van één minuut naar een video die je dezelfde dag filmt.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Hook Coach · Unleash Studio">
+<meta property="og:description" content="Zet in tien minuten je eigen Hook Coach op in Claude: van een braindump van één minuut naar een video die je dezelfde dag filmt.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Unleash plum, gelijk aan de andere tools: crème pagina, één donker plum-kopvlak met gouden lijntekening,
+   witte kaarten, lijn-iconen in zachtpaarse tegels, knoppen in diep plum. Licht en donker thema. */
+:root{
+  --bg:#FBF7F2; --bg-soft:#F3ECF6; --card:#FFFFFF; --ink:#241B2B; --ink-soft:#4D3D5B; --ink-light:#75667F;
+  --purple:#7B4FB8; --purple-deep:#3B2157; --purple-soft:#EFE6F7; --lila:#D9C8EE;
+  --gold:#B8944A; --gold-tekst:#86661F; --gold-soft:#F4E9CF; --line:#E8DFEE; --op-goud:#241B2B;
+  --plum-1:#2A163F; --plum-2:#3B2157; --plum-3:#23163A; --hero-vlak:#35224F; --hero-tekst:#FFF8F0; --hero-lila:#D9C2F2; --hero-goud:#E6CFA2;
+  --schaduw:0 16px 40px -22px rgba(42,22,63,.35);
+  --kop:'Fraunces',Georgia,'Times New Roman',serif;
+  --tekst:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pen:'Caveat','Segoe Script',cursive;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17111C; --bg-soft:#211829; --card:#251C2E; --ink:#F3ECF7; --ink-soft:#D3C6DD; --ink-light:#A595B2;
+    --purple:#B48CE6; --purple-deep:#E4D4F7; --purple-soft:#33254A; --lila:#4A3766;
+    --gold:#D9BE7E; --gold-tekst:#E2CA91; --gold-soft:#3A2F1C; --line:#3A2E46; --op-goud:#241B2B;
+    --schaduw:0 16px 40px -22px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17111C; --bg-soft:#211829; --card:#251C2E; --ink:#F3ECF7; --ink-soft:#D3C6DD; --ink-light:#A595B2;
+  --purple:#B48CE6; --purple-deep:#E4D4F7; --purple-soft:#33254A; --lila:#4A3766;
+  --gold:#D9BE7E; --gold-tekst:#E2CA91; --gold-soft:#3A2F1C; --line:#3A2E46; --op-goud:#241B2B;
+  --schaduw:0 16px 40px -22px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+body{margin:0;font-family:var(--tekst);font-size:15px;line-height:1.6;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+svg{max-width:100%}
+svg.lijn{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:820px;margin:0 auto;padding-block:24px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:30px}
+
+/* plum-kopvlak */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:36px 32px 32px;color:var(--hero-tekst);
+  background:
+    radial-gradient(38% 55% at 8% 12%, rgba(214,180,126,.30), transparent 70%),
+    radial-gradient(45% 60% at 96% 100%, rgba(47,124,122,.50), transparent 70%),
+    radial-gradient(50% 70% at 72% 6%, rgba(138,79,209,.55), transparent 70%),
+    linear-gradient(135deg, var(--plum-1) 0%, var(--plum-2) 45%, var(--plum-3) 100%);
+  box-shadow:0 24px 60px -30px rgba(42,22,63,.7)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+    radial-gradient(1.6px 1.6px at 12% 30%, rgba(255,240,210,.85), transparent 60%),
+    radial-gradient(1.6px 1.6px at 46% 14%, rgba(255,240,210,.7), transparent 60%),
+    radial-gradient(1.3px 1.3px at 61% 82%, rgba(255,240,210,.7), transparent 60%),
+    radial-gradient(1.3px 1.3px at 88% 40%, rgba(255,240,210,.6), transparent 60%),
+    radial-gradient(1.6px 1.6px at 30% 66%, rgba(255,240,210,.5), transparent 60%)}
+.hero-tekst{position:relative;max-width:min(520px,calc(100% - clamp(96px,17vw,150px) - 20px))}
+.hero-illu{position:absolute;right:32px;top:30px;width:clamp(96px,17vw,150px);height:clamp(96px,17vw,150px);color:var(--hero-goud);opacity:.95;pointer-events:none}
+.hero-illu svg{width:100%;height:100%}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--hero-goud)}
+.hero h1{font-family:var(--kop);font-weight:500;font-size:clamp(2rem,6.2vw,3.1rem);line-height:1.04;letter-spacing:-.01em;margin-top:12px;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--hero-lila)}
+.hero .lede{margin-top:12px;font-size:1rem;color:rgba(246,239,250,.88);max-width:46ch}
+.hero .script{display:block;font-family:var(--pen);font-size:1.5rem;line-height:1.1;color:var(--hero-goud);margin-top:12px}
+
+/* bouwstenen */
+h2{font-family:var(--kop);font-weight:500;font-size:clamp(1.4rem,3.8vw,1.75rem);line-height:1.12;color:var(--purple-deep);text-wrap:balance}
+h3{font-family:var(--kop);font-weight:500;font-size:1.22rem;line-height:1.15;color:var(--purple-deep);text-wrap:balance}
+h2 em,h3 em{font-style:italic;color:var(--purple)}
+.zacht{color:var(--ink-soft)}
+.krabbel{font-family:var(--pen);font-size:1.35rem;line-height:1.1;color:var(--gold-tekst)}
+.ico{flex:none;width:40px;height:40px;border-radius:13px;background:var(--purple-soft);color:var(--purple-deep);display:grid;place-items:center}
+.ico svg.lijn{width:20px;height:20px}
+.ico.groot{width:54px;height:54px;border-radius:17px}
+.ico.groot svg.lijn{width:26px;height:26px}
+.btn{font:inherit;font-weight:700;font-size:.86rem;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid var(--purple-deep);background:transparent;color:var(--purple-deep);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
+.btn svg.lijn{width:16px;height:16px;stroke-width:1.8}
+.btn.primair{background:var(--purple-deep);color:var(--bg)}
+.btn.groot{font-size:.94rem;padding:13px 22px}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.gedaan{background:var(--gold);border-color:var(--gold);color:var(--op-goud)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--purple-soft);min-width:0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:.92rem;font-weight:700;color:var(--purple-deep);display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:24px;height:24px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:17px;line-height:1;color:var(--purple-deep);flex:none}
+details[open] summary::after{content:"\2212"}
+summary .si{display:inline-flex;align-items:center;gap:10px;min-width:0}
+summary .si svg.lijn{width:19px;height:19px}
+.voet{text-align:center;font-size:.8rem;line-height:1.6;color:var(--ink-light);max-width:60ch;margin:0 auto}
+.voet a{color:inherit}
+.voet strong{display:block;font-family:var(--pen);font-weight:500;font-size:1.5rem;color:var(--purple);line-height:1.2;margin-bottom:10px}
+
+@media (max-width:640px){
+  .wrap{padding-block:16px 72px;gap:26px}
+  .hero{padding:26px 18px 22px;border-radius:20px}
+  .hero-illu{width:58px;height:58px;right:12px;top:12px;opacity:.55}
+  .hero-tekst{max-width:none}
+  .hero .eyebrow{padding-right:66px}
+  .hero h1{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Hook Coach: de lus in vier iconen staat in het plum-kopvlak, daaronder een meelopende voortgangsbalk
+   en vijf stapkaarten met icoon, groot cijfer en een brede afvinkbalk. */
+.lus{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.lus::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:2px;background:repeating-linear-gradient(90deg,rgba(230,207,162,.6) 0 8px,transparent 8px 16px);animation:draad 1s linear infinite}
+@keyframes draad{to{background-position:16px 0}}
+.lus div{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.lus b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--hero-vlak);border:1px solid rgba(230,207,162,.55);color:var(--hero-goud);animation:wip 4s ease-in-out infinite}
+.lus b svg.lijn{width:24px;height:24px}
+.lus div:nth-child(2) b{animation-delay:-1s}.lus div:nth-child(3) b{animation-delay:-2s}.lus div:nth-child(4) b{animation-delay:-3s}
+@keyframes wip{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.lus small{font-size:.76rem;font-weight:600;line-height:1.3;color:rgba(246,239,250,.9)}
+
+.kopregel{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.voortgang{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px 9px 14px;box-shadow:var(--schaduw);font-size:.82rem;font-weight:800;color:var(--purple-deep);margin-bottom:18px}
+.voortgang .spoor{flex:1;height:10px;border-radius:999px;background:var(--purple-soft);overflow:hidden}
+.voortgang .vul{height:100%;width:0;background:linear-gradient(90deg,var(--lila),var(--purple));border-radius:999px;transition:width .3s}
+.voortgang span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.voortgang.af .vul{background:var(--gold)}
+
+.stappen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.stap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;display:grid;grid-template-columns:54px 1fr;gap:16px;min-width:0;box-shadow:var(--schaduw);overflow:hidden}
+.nr{position:absolute;top:14px;right:20px;font-family:var(--kop);font-style:italic;font-weight:400;font-size:44px;line-height:1;color:var(--lila);pointer-events:none;user-select:none}
+.inhoud{position:relative;display:flex;flex-direction:column;gap:11px;min-width:0}
+.stap h3{font-size:1.28rem;padding-right:62px}
+.inhoud p{font-size:.92rem}
+.inhoud p b{color:var(--ink)}
+
+.vink{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:800;font-size:.86rem;color:var(--purple-deep);padding:10px 14px;border:2px dashed var(--lila);border-radius:14px;background:var(--bg);margin-top:4px}
+.vink:hover{border-color:var(--purple)}
+.vink input{appearance:none;-webkit-appearance:none;margin:0;width:24px;height:24px;border-radius:8px;border:2px solid var(--purple-deep);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.vink input:checked{background:var(--purple-deep);border-color:var(--purple-deep)}
+.vink input:checked::after{content:"";width:7px;height:12px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.vink .aan{display:none}
+.vink input:checked ~ .uit{display:none}
+.vink input:checked ~ .aan{display:inline}
+.stap.klaar{border-color:var(--purple)}
+.stap.klaar .vink{border:2px solid var(--purple-deep);background:var(--purple-soft)}
+.stap.klaar .nr{color:var(--gold)}
+.stap.klaar .ico{background:var(--purple-deep);color:var(--bg)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.76rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink-soft);background:var(--bg)}
+.balk{display:flex;justify-content:flex-end;padding:0 12px 12px}
+pre{margin:0;padding:16px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);border-top:1px solid var(--line);max-height:420px;overflow:auto;background:var(--card)}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:.88rem}
+.tip svg.lijn{width:22px;height:22px;color:var(--gold-tekst);margin-top:2px}
+.tip b{color:var(--gold-tekst)}
+.keuze{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.keuze div{border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;background:var(--bg);min-width:0}
+.keuze b{font-family:var(--kop);font-weight:500;font-size:1.22rem;line-height:1.15;color:var(--purple-deep)}
+.keuze span{font-size:.86rem;color:var(--ink-light);font-weight:600}
+.keuze i{font-family:var(--pen);font-style:normal;font-size:1.4rem;color:var(--gold-tekst)}
+
+.meer a{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--schaduw);transition:transform .15s,border-color .15s}
+.meer a:hover{border-color:var(--purple);transform:translateY(-2px)}
+.meer a > div{flex:1;min-width:0}
+.meer b{display:block;font-family:var(--kop);font-weight:500;font-size:1.14rem;line-height:1.2;color:var(--purple-deep)}
+.meer .t{color:var(--ink-soft);font-size:.88rem}
+.meer .pijl{color:var(--purple-deep)}
+
+@media (max-width:640px){
+  .lus{grid-template-columns:repeat(2,1fr);row-gap:16px;margin-top:20px}
+  .lus::before{display:none}
+  .stap{grid-template-columns:1fr;gap:12px;padding:18px 16px 16px}
+  .stap h3{padding-right:0;font-size:1.2rem}
+  .nr{font-size:50px;top:14px}
+  .btn.groot{width:100%}
+  .keuze{grid-template-columns:1fr}
+  .keuze i{justify-self:center;line-height:.6}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-illu" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="78" y="30" width="44" height="80" rx="22" fill="currentColor" fill-opacity=".14"/><path d="M56 90a44 44 0 0088 0"/><path d="M100 134v28M78 162h44"/><path d="M90 52h20M90 66h20M90 80h20"/><path d="M34 74v32M22 84v12M166 74v32M178 84v12"/><path d="M160 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" stroke="none"/><path d="M36 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" stroke="none"/></svg></div>
+  <div class="hero-tekst">
+    <div class="eyebrow">Unleash Studio · Hook Coach</div>
+    <h1>Van braindump naar video. <em>Dezelfde dag.</em></h1>
+    <p class="lede">De hooks heb je. Dit is wat je ermee doet: jij praat een minuut, Claude geeft je een video terug die je meteen kunt filmen.</p>
+    <span class="script">Van ruis naar regie.</span>
+  </div>
+  <div class="lus" aria-label="Zo werkt het">
+    <div><b><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></svg></b><small>1 minuut<br>inspreken</small></div>
+    <div><b><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></b><small>plakken in<br>Hook Coach</small></div>
+    <div><b><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="1.5"/><path d="M14 6v8.5a5 5 0 01-10 0V12"/><path d="M4 12l3 2.5"/></svg></b><small>hooks, punten<br>en caption</small></div>
+    <div><b><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></b><small>dezelfde dag<br>filmen</small></div>
+  </div>
+</header>
+
+<section>
+  <div class="kopregel"><h2>Zet het klaar in <em>vijf stappen</em></h2><p class="krabbel">vink af wat je gedaan hebt</p></div>
+  <div class="voortgang" id="voortgang"><div class="spoor"><div class="vul" id="vul"></div></div><span id="teller">0 van 5 klaar</span></div>
+  <ol class="stappen">
+    <li class="stap"><span class="nr" aria-hidden="true">01</span><span class="ico groot"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 012-2h3.8l2 2.5h7.2a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></svg></span><div class="inhoud">
+      <h3>Maak een project met de naam <em>Hook Coach</em></h3>
+      <p class="zacht">In Claude: <b>Projecten → Nieuw project</b>. Noem het Hook Coach. Dit doe je één keer en kost je tien minuten.</p>
+      <label class="vink"><input type="checkbox" id="stap1"><span class="uit">Vink af als dit klaar is</span><span class="aan">Gedaan</span></label>
+    </div></li>
+
+    <li class="stap"><span class="nr" aria-hidden="true">02</span><span class="ico groot"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></svg></span><div class="inhoud">
+      <h3>Zet de Hook Bibliotheek in de <em>projectkennis</em></h3>
+      <p class="zacht">In het project: <b>+ → Tekst toevoegen</b>, geef het de titel Hook Bibliotheek en plak. Alle hooks staan gesorteerd op taak, met per groep een regel over wanneer je hem gebruikt.</p>
+      <div><button class="btn primair groot kopie" type="button" data-bron="bieb"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span>Kopieer de hele Hook Bibliotheek</span></button></div>
+      <div class="chips"><span>Zo werkt een hook</span><span>Gesproken hooks in 6 groepen</span><span>Re-hooks</span><span>Beeldtekst</span><span>Titelformules</span></div>
+      <details><summary><span class="si">Bekijk de Hook Bibliotheek</span></summary><pre id="bieb"></pre></details>
+      <p class="tip"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3.5a5.5 5.5 0 00-3.5 9.8c.6.5 1 1.2 1 2v.2h5v-.2c0-.8.4-1.5 1-2A5.5 5.5 0 0012 3.5z"/></svg><span><b>Waarom in de kennis en niet in de instructies?</b> De bibliotheek is lang. In de kennis is het een naslagwerk dat Claude er elke keer bij pakt. De instructies blijven kort, en dan houdt Claude zich eraan.</span></p>
+      <label class="vink"><input type="checkbox" id="stap2"><span class="uit">Vink af als dit klaar is</span><span class="aan">Gedaan</span></label>
+    </div></li>
+
+    <li class="stap"><span class="nr" aria-hidden="true">03</span><span class="ico groot"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div class="inhoud">
+      <h3>Plak de <em>instructies</em></h3>
+      <p class="zacht">Klik op <b>Projectinstructies instellen</b>, plak en sla op. Hiermee weet Claude hoe het kiest: het leest je braindump, bepaalt wat voor video het is en zoekt de hooks erbij.</p>
+      <details><summary><span class="si">Toon de instructies</span></summary><div class="balk"><button class="btn primair kopie" type="button" data-bron="instr"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span>Kopieer</span></button></div><pre id="instr">Je bent mijn coach voor korte video's. In de projectkennis staat de "Hook Bibliotheek". Daarin staan al mijn hooks, ingedeeld naar taak: beeldtekst (wat in beeld staat), gesproken hooks in zes groepen (de eerste zin die ik zeg) en re-hooks (halverwege mijn zin).
+
+Ik plak steeds een prompt met een braindump. Voer die prompt uit.
+
+Zo kies je de hooks, elke keer:
+1. Lees de braindump en bepaal wat voor video het is: Nieuwsgierigheid, Herkenning, Resultaat en autoriteit, Terugblik, Vraag of Uitleg. Bij elke groep in de bibliotheek staat wanneer je hem gebruikt.
+2. Kies de gesproken hook uit die groep. Vul de haakjes met mijn punt, niet met mijn verhaal.
+3. Kies de beeldtekst vanuit een andere invalshoek dan de gesproken hook, zodat het oog en het oor elk een eigen reden krijgen om te blijven kijken.
+4. Kies een re-hook uit de lijst en maak hem af met een zin uit mijn braindump, zodat hij direct doorloopt in het eerste punt.
+5. De caption is de derde invalshoek: mijn punt vanuit de kijker bekeken. De caption herhaalt nooit de beeldtekst of de gesproken hook.
+
+Regels die altijd gelden:
+- Elke hook komt uit de Hook Bibliotheek. Laat de formulering staan en vul alleen de haakjes in met mijn onderwerp. Schrijf geen nieuwe hooks en bedenk geen invalshoeken of zinnen die ik niet heb gezegd.
+- Zeg er niet bij uit welke lijst een hook komt. Geef me alleen de hook.
+- Verzin geen resultaten, cijfers, klanten of verhalen. Liever een leeg haakje dan een bedacht detail. Houd mijn eigen woorden aan. Klinkt een zin alsof een marketeer hem schreef, gebruik dan die van mij.
+- Schrijf in het Nederlands, in spreektaal, zonder gedachtestreepjes.
+- Geef steekwoorden waar ik tijdens het filmen even naar kan kijken. Geen uitgeschreven script.</pre></details>
+      <label class="vink"><input type="checkbox" id="stap3"><span class="uit">Vink af als dit klaar is</span><span class="aan">Gedaan</span></label>
+    </div></li>
+
+    <li class="stap"><span class="nr" aria-hidden="true">04</span><span class="ico groot"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M9 21h6"/></svg></span><div class="inhoud">
+      <h3>Braindump: <em>één video</em> of een hele week</h3>
+      <p class="zacht">Iets wat je klanten steeds opnieuw uitlegt, iets waar je het niet mee eens bent, iets wat deze week gebeurde. Praat tegen je telefoon en bereid niks voor. Pak het transcript uit een spraakmemo of een Loom.</p>
+      <div class="keuze"><div><b>1 minuut</b><span>één video</span></div><i>of</i><div><b>5 minuten</b><span>een week aan video's</span></div></div>
+      <details><summary><span class="si"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.1"/></svg>Prompt voor één video</span></summary><div class="balk"><button class="btn primair kopie" type="button" data-bron="een"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span>Kopieer</span></button></div><pre id="een">Hier is een braindump van 1 minuut. Maak er één korte video van met de hooks uit de Hook Bibliotheek.
+
+Geef me:
+1. Beeldtekst: de tekst die in beeld staat. Kies één regel uit de beeldtekst-hooks en vul mijn onderwerp in (maximaal 5 woorden, één woord in HOOFDLETTERS). Het moet iets zijn wat ik in de braindump echt zei of duidelijk bedoelde.
+2. Gesproken hook: mijn eerste zin. Kies één regel uit de gesproken hooks en vul hem in met mijn punt, niet met mijn verhaal. Hij zegt iets anders dan de beeldtekst.
+3. Re-hook: kies er één uit de lijst, woord voor woord, en maak hem af met mijn woorden. Hij komt direct na de gesproken hook, zonder pauze, en loopt door in punt 1.
+4. Drie punten in mijn eigen woorden uit de braindump: per punt een naam van één regel en maximaal 2 tot 3 steekwoorden. Punt 1 is waar de re-hook landt. Houd mijn beste zinnen letterlijk aan en schrap de rest.
+5. Een caption van 2 regels in mijn woorden, die de video samenvat vanuit een andere hoek dan de hooks: eerst het punt vanuit de kijker, dan wat ze ermee kan doen.
+
+Maximaal 10 steekwoorden in totaal.
+
+Mijn braindump:
+[plak transcript]</pre></details>
+      <details><summary><span class="si"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Prompt voor een week aan video's</span></summary><div class="balk"><button class="btn primair kopie" type="button" data-bron="week"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span>Kopieer</span></button></div><pre id="week">Hier is een braindump van 5 minuten. Haal er elk los video-idee uit (maximaal 5) en maak van elk idee één korte video met de hooks uit de Hook Bibliotheek.
+
+Geef me per video:
+1. Beeldtekst: de tekst die in beeld staat. Kies één regel uit de beeldtekst-hooks en vul mijn onderwerp in (maximaal 5 woorden, één woord in HOOFDLETTERS). Het moet iets zijn wat ik in de braindump echt zei of duidelijk bedoelde.
+2. Gesproken hook: mijn eerste zin. Kies één regel uit de gesproken hooks en vul hem in met mijn punt, niet met mijn verhaal. Hij zegt iets anders dan de beeldtekst.
+3. Re-hook: kies er één uit de lijst, woord voor woord, en maak hem af met mijn woorden. Hij komt direct na de gesproken hook, zonder pauze, en loopt door in punt 1.
+4. Drie punten in mijn eigen woorden uit de braindump: per punt een naam van één regel en maximaal 2 tot 3 steekwoorden. Punt 1 is waar de re-hook landt.
+5. Een caption van 2 regels in mijn woorden, die de video samenvat vanuit een andere hoek dan de hooks: eerst het punt vanuit de kijker, dan wat ze ermee kan doen.
+
+Zet de video's daarna in de volgorde waarin ik ze het beste kan filmen, met per video één regel waarom. Gebruik in één week geen hook twee keer.
+
+Mijn braindump:
+[plak transcript]</pre></details>
+      <label class="vink"><input type="checkbox" id="stap4"><span class="uit">Vink af als dit klaar is</span><span class="aan">Gedaan</span></label>
+    </div></li>
+
+    <li class="stap"><span class="nr" aria-hidden="true">05</span><span class="ico groot"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span><div class="inhoud">
+      <h3>Film het <em>dezelfde dag</em></h3>
+      <p class="zacht">Beeldtekst in beeld. Zeg de gesproken hook, loop met de re-hook direct door naar punt 1, kijk af en toe naar je steekwoorden en post met de caption. Niet blij met een hook? Antwoord <b>"geef me er 3 andere"</b> en kies opnieuw.</p>
+      <label class="vink"><input type="checkbox" id="stap5"><span class="uit">Vink af als dit klaar is</span><span class="aan">Gedaan</span></label>
+    </div></li>
+  </ol>
+</section>
+
+<section class="meer">
+  <div class="kopregel"><h2>Liever <em>zelf</em> kiezen?</h2></div>
+  <a href="https://anoukjohannesv.github.io/hook-bibliotheek/" target="_blank" rel="noopener"><span class="ico groot"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="1.5"/><path d="M14 6v8.5a5 5 0 01-10 0V12"/><path d="M4 12l3 2.5"/></svg></span><div><b>De Hook Bibliotheek</b><span class="t">Kies op soort video, vul de haakjes in met jouw onderwerp en bewaar je favorieten.</span></div><span class="pijl"><svg class="lijn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+</section>
+
+<p class="voet"><strong>Er is geen juiste manier. Er is jouw manier, en volhouden.</strong>Wat je afvinkt, blijft op dit apparaat.<br>Gemaakt door <a href="https://www.skool.com/unleash-coaching-ai-2980/about" target="_blank" rel="noopener">Unleash Studio</a> voor leden van de community. © 2026 Anouk Johannes. Deze tool is voor je eigen gebruik. Deel de link niet verder en verkoop hem niet door.</p>
+</div>
+
+<script>
+/* De hooks. Elke hook is [formule, voorbeeld]. De sleutel (k) plus het volgnummer is het vaste id van een hook:
+   voeg nieuwe hooks achteraan toe, dan blijven bewaarde favorieten kloppen. */
+const SOORTEN = [
+  { k:"nw", ico:"oog", naam:"Nieuwsgierigheid", kort:"Een onverwachte mening of een verhaal met een wending.",
+    wanneer:"Je hebt een mening die mensen niet verwachten, een verhaal met een wending of iets waar je je over opwindt. De kijker wil weten hoe het afloopt.", hooks:[
+    ["Ik denk dat te weinig mensen weten dat…","Ik denk dat te weinig coaches weten dat AI je toon kan leren."],
+    ["Waarom heeft niemand het over [onderwerp]?","Waarom heeft niemand het over wat je AI eerst over jou moet weten?"],
+    ["Impopulaire mening, maar…","Impopulaire mening, maar je hebt geen nieuwe tool nodig."],
+    ["Je hebt geen [wat iedereen aanraadt] nodig. Je hebt [wat wel werkt] nodig.","Je hebt geen betere prompts nodig. Je hebt een AI nodig die je bedrijf kent."],
+    ["De grootste misvatting over [onderwerp] is…","De grootste misvatting over AI is dat het je werk overneemt."],
+    ["Ik moet iets opbiechten…","Ik moet iets opbiechten: ik bouwde voor iedereen behalve voor mezelf."]
+  ]},
+  { k:"hk", ico:"hart", naam:"Herkenning", kort:"Je praat tegen iemand die vastzit in een probleem.",
+    wanneer:"Je praat tegen iemand die vastzit in een specifiek probleem. Ze moet zich in de eerste zin gezien voelen.", hooks:[
+    ["Deze is voor de [doelgroep] die [verlangen].","Deze is voor de coach die content wil maken zonder dat het haar hele week opslokt."],
+    ["Als je steeds weer [patroon], is dit voor jou.","Als je steeds weer aan een contentplan begint en in week twee afhaakt, is dit voor jou."],
+    ["Ik weet hoe het voelt om [worsteling].","Ik weet hoe het voelt om een AI-tekst terug te krijgen die totaal niet als jij klinkt."],
+    ["Heb je weleens het gevoel dat [worsteling]? Dit is waarom.","Heb je weleens het gevoel dat AI je meer tijd kost dan oplevert? Dit is waarom."],
+    ["Je mag [gevoel], dat weet je toch?","Je mag AI spannend vinden, dat weet je toch?"],
+    ["In plaats van [wat je nu doet], waarom [alternatief] je niet?","In plaats van weer een prompt te zoeken, waarom leg je niet één keer je stem vast?"]
+  ]},
+  { k:"ra", ico:"beker", naam:"Resultaat en autoriteit", kort:"Je noemt een getal, een voor en na of je ervaring.",
+    wanneer:"Je noemt een getal, een voor en na, een klantresultaat of je jaren ervaring. Alleen met resultaten die echt zijn.", hooks:[
+    ["Dit is precies wat ik zou doen als ik [resultaat] wilde.","Dit is precies wat ik zou doen als ik vandaag met AI in mijn bedrijf begon."],
+    ["Als je mijn klant was en vastliep op [probleem], zou ik je dit vertellen.","Als je mijn klant was en vastliep op je content, zou ik je dit vertellen."],
+    ["Dit vertel ik al mijn klanten die [verlangen].","Dit vertel ik al mijn klanten die AI willen gebruiken zonder hun eigen stem kwijt te raken."],
+    ["Het verschil tussen [niveau A] en [niveau B] is…","Het verschil tussen AI die helpt en AI die extra werk geeft is wat je het vooraf vertelt."],
+    ["Hier is het bewijs dat je geen [wat ze denken nodig te hebben] nodig hebt voor [resultaat].","Hier is het bewijs dat je geen team nodig hebt voor een bedrijf dat doorloopt."],
+    ["Na [aantal] jaar [wat je doet] weet ik één ding zeker…",""]
+  ]},
+  { k:"tb", ico:"klok", naam:"Terugblik", kort:"Wat je je vroegere zelf zou meegeven.",
+    wanneer:"Je vertelt wat je je vroegere zelf zou meegeven, of wat je op de harde manier hebt geleerd.", hooks:[
+    ["Dit had ik willen weten toen ik begon met [onderwerp].","Dit had ik willen weten toen ik begon met AI in mijn bedrijf."],
+    ["Als ik opnieuw begon met [onderwerp], zou ik als eerste…","Als ik opnieuw begon met content maken, zou ik als eerste mijn toon vastleggen."],
+    ["Het gaat niet om [misvatting], het gaat om [wat wel werkt].","Het gaat niet om de slimste tool, het gaat om wat die tool van jou weet."],
+    ["De oude ik wilde niet geloven dat [doel] zo simpel was als [tip].","De oude ik wilde niet geloven dat rust in mijn week zo simpel was als taken weghalen."],
+    ["Dingen die ik moest afleren om [resultaat].","Dingen die ik moest afleren om mijn eigen bedrijf weer voorrang te geven."],
+    ["Achteraf gezien…","Achteraf gezien was tijd het probleem niet."]
+  ]},
+  { k:"vr", ico:"vraag", naam:"Vraag", kort:"Een vraag die je doelgroep echt stelt.",
+    wanneer:"Je video begint met, of beantwoordt, een vraag die je doelgroep echt stelt.", hooks:[
+    ["Wat als ik je vertel dat [verrassend feit]?","Wat als ik je vertel dat AI kan schrijven zoals jij praat?"],
+    ["De vraag die ik het vaakst krijg als [wat je doet] is…","De vraag die ik het vaakst krijg als AI-coach is welke tool je moet hebben."],
+    ["Ben ik de enige die [herkenbare gewoonte]?","Ben ik de enige die twintig tabbladen open heeft staan en er niet één afmaakt?"],
+    ["Heb jij ook het gevoel dat [onderwerp] niet zo moeilijk zou moeten zijn?","Heb jij ook het gevoel dat content maken niet zo moeilijk zou moeten zijn?"],
+    ["Weet je nog dat we [wat steeds wordt uitgesteld] zouden gaan doen?","Weet je nog dat we dit jaar die mailreeks zouden schrijven?"],
+    ["Niet zeker hoe je [iets doet]? Doe dit.","Niet zeker hoe je AI laat klinken als jij? Doe dit."]
+  ]},
+  { k:"ul", ico:"lijst", naam:"Uitleg", kort:"Een lesvideo: drie dingen, zo doe ik het.",
+    wanneer:"Een rechttoe rechtaan lesvideo. Drie dingen, zo doe ik het, dit is de fout.", hooks:[
+    ["Geef me één minuut en ik laat je zien hoe je…","Geef me één minuut en ik laat je zien hoe je AI je toon leert."],
+    ["De makkelijkste manier om te beginnen met [onderwerp].","De makkelijkste manier om te beginnen met AI in je bedrijf."],
+    ["[Aantal] misvattingen over [onderwerp].","3 misvattingen over AI en je eigen stem."],
+    ["Dit is waarschijnlijk waarom [iets] niet lukt.","Dit is waarschijnlijk waarom je AI-teksten zo algemeen klinken."],
+    ["Iedereen heeft het over [X], maar niemand heeft het over [Y].","Iedereen heeft het over prompts, maar niemand heeft het over wat je AI van jou weet."],
+    ["Zo [bereik ik iets] zonder [bezwaar].","Zo maak ik content zonder elke dag te hoeven posten."]
+  ]}
+];
+const REHOOKS = [
+  ["…grapje, ik ben nog niet klaar, want het punt is…",""],
+  ["…en ja, ik weet dat het gek klinkt, maar…",""],
+  ["…en weet je wat nog meer?",""],
+  ["…en begrijp me niet verkeerd, want…",""],
+  ["…maar wat echt het verschil maakte, verraste me…",""],
+  ["…en hier pakken de meeste mensen [onderwerp] precies andersom aan…",""],
+  ["…dus als je je afvraagt waarom [probleem] steeds terugkomt, zou dit het kunnen zijn.",""],
+  ["…en als jij nu [situatie waar ze in zit], wil ik dat je dit hoort.",""]
+];
+const BEELD = [
+  ["[Iets] is een SYMPTOOM","Chaos is een SYMPTOOM"],
+  ["Waarom [wie of wat] [vervelende uitkomst]","Waarom AI niet als JIJ klinkt"],
+  ["[X] ≠ [Y]","Prompts ≠ systeem"],
+  ["Stop met [iets]","Stop met prompts VERZAMELEN"],
+  ["[Getal] [WOORD] in je [waar]","3 LEKKEN in je week"],
+  ["Zo ziet mijn [iets] eruit","Zo ziet mijn AI-TEAM eruit"],
+  ["Nog een jaar [wat zo blijft]?","Nog een jaar ZO?"],
+  ["Het was geen [wat ze aannemen]","Het was geen TIJDGEBREK"],
+  ["[Wat je ziet], [wat er echt is]","Druk bezig, niks AF"],
+  ["[Korte zin]. [Korte zin].","Leg je stem vast. Dan pas AI."],
+  ["Zelfde [X]. Ander [Y].","Zelfde tool. Totaal ANDERE tekst."]
+];
+const TITELS = [
+  ["Hoe je [resultaat] zonder [wat je niet wilt]","Hoe je content maakt met AI zonder je eigen stem te verliezen"],
+  ["Stop met [gangbaar advies]. Doe dit voor [resultaat].","Stop met prompts verzamelen. Doe dit voor teksten die als jij klinken."],
+  ["Waarom [gangbare aanpak] je niet verder brengt","Waarom nog een tool je niet verder brengt"],
+  ["[Onderwerp] is niet moeilijk. Je pakt het alleen andersom aan.","Content maken is niet moeilijk. Je pakt het alleen andersom aan."],
+  ["Wat niemand je vertelt over [onderwerp]","Wat niemand je vertelt over AI en je eigen stem"],
+  ["Ik had het mis over [iets]. Dit leerde ik ervan.","Ik had het mis over systemen. Dit leerde ik ervan."],
+  ["Ik probeerde [aanpak] [periode] lang. Dit gebeurde er.",""],
+  ["[Aantal] [goede] gewoontes die je juist [vast] houden","3 nette gewoontes die je juist druk houden"]
+];
+
+const lijst = a => a.map(x => "- " + x).join("\n");
+const BIEB = `De Hook Bibliotheek. Hooks zijn vormen: laat de formulering staan en vul de haakjes met jouw onderwerp. Drie taken: de beeldtekst is de tekst in beeld, de gesproken hook is de eerste zin die je zegt, de re-hook komt na 3 tot 5 seconden zonder pauze en loopt door in het eerste punt.
+
+# De Hook Bibliotheek
+
+## Deel 1. Zo werkt een hook
+
+**Vijf regels.**
+
+1. Zeg iets anders dan wat in beeld staat. Staat er hetzelfde als wat je zegt, dan leest de kijker het, hoort het en is weg. Het oog en het oor krijgen elk een eigen reden om te blijven.
+2. Beeldtekst: maximaal vijf woorden, één woord in HOOFDLETTERS. Bovenaan of in het midden van het beeld, zodat de caption hem niet afdekt. Een datum of getal geeft urgentie.
+3. Re-hook na 3 tot 5 seconden, zonder pauze. Halverwege de zin, alsof de gedachte nog niet af was. Hij verdient de aandacht opnieuw en loopt door naar het eerste punt.
+4. Elke hook raakt één van drie gevoelens: nieuwsgierigheid (dit wil ik weten), zorg (dit wil ik niet verkeerd doen) of verlangen (dat wil ik ook). De beste raken er twee.
+5. De vreemdentest. Iemand die geen idee heeft wat ik doe, moet de hook meteen snappen. Geen vaktaal, geen aanloop, geen "in deze video ga ik".
+
+**Koppelen.** Kies de gesproken hook uit de groep die bij de video past. Kies de beeldtekst vanuit een andere invalshoek. De caption is de derde invalshoek: het punt vanuit de kijker bekeken, en nooit nog een keer de hook.
+
+**Draai hem tot 11 en zet hem dan één tik terug.** Start: "Je AI-teksten kloppen niet". Sterker: "Waarom AI niet als jij klinkt". Sterker: "De nummer 1 reden dat AI niet als jij klinkt". Te ver: "AI maakt je merk kapot". Kies één stap terug van te ver.
+
+**Liever een leeg haakje dan een verzonnen cijfer.** Vul alleen in wat waar is.
+
+## Deel 2. Gesproken hooks (de eerste zin die je zegt)
+
+Zes groepen. Lees de braindump, bepaal wat voor video het is en kies uit die groep.
+
+${SOORTEN.map(g => `### ${g.naam}\nGebruik bij: ${g.wanneer}\n\n${lijst(g.hooks.map(h => h[0]))}`).join("\n\n")}
+
+## Deel 3. Re-hooks (halverwege de zin)
+
+Zeg er één na 3 tot 5 seconden, zonder pauze, alsof de zin nog niet af was. Maak hem af met een zin uit de braindump, zodat hij landt in punt 1.
+
+${lijst(REHOOKS.map(h => h[0]))}
+
+## Deel 4. Beeldtekst-hooks (de tekst in beeld)
+
+Maximaal vijf woorden, één woord in HOOFDLETTERS. Eerst de formule, na de dubbele punt een voorbeeld.
+
+${lijst(BEELD.map(b => `${b[0]}: '${b[1]}'`))}
+
+## Deel 5. Titelformules
+
+Voor langere titels: een video, de cover van een carrousel, een blogkop of een onderwerpregel.
+
+${lijst(TITELS.map(t => t[0]))}
+`;
+document.getElementById("bieb").textContent = BIEB;
+
+function kopieer(knop){
+  const el = document.getElementById(knop.dataset.bron);
+  const label = knop.querySelector("span");
+  const oud = knop.dataset.label || (knop.dataset.label = label.textContent);
+  const klaar = t => { label.textContent = t; knop.classList.add("gedaan");
+    setTimeout(() => { label.textContent = oud; knop.classList.remove("gedaan"); }, 1800); };
+  const terugval = () => {
+    const d = el.closest("details"); if (d) d.open = true;
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    klaar(ok ? "Gekopieerd" : "Geselecteerd, kopieer met Ctrl of Cmd + C");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(() => klaar("Gekopieerd"), terugval);
+  else terugval();
+}
+document.querySelectorAll("button.kopie").forEach(b => b.addEventListener("click", () => kopieer(b)));
+
+/* afvinken: sleutel en ids niet wijzigen, dan blijven bestaande vinkjes staan */
+const vinkjes = [...document.querySelectorAll(".vink input")];
+function bijwerken(){
+  const n = vinkjes.filter(v => v.checked).length, af = n === vinkjes.length;
+  vinkjes.forEach(v => v.closest(".stap").classList.toggle("klaar", v.checked));
+  document.getElementById("vul").style.width = (n / vinkjes.length * 100) + "%";
+  document.getElementById("voortgang").classList.toggle("af", af);
+  document.getElementById("teller").textContent = af ? "Alles klaar. Filmen maar!" : n + " van " + vinkjes.length + " klaar";
+}
+try { const s = JSON.parse(localStorage.getItem("hookCoachStappen") || "[]"); vinkjes.forEach(v => { v.checked = s.includes(v.id); }); } catch (e) {}
+vinkjes.forEach(v => v.addEventListener("change", () => {
+  try { localStorage.setItem("hookCoachStappen", JSON.stringify(vinkjes.filter(x => x.checked).map(x => x.id))); } catch (e) {}
+  bijwerken();
+}));
+bijwerken();
+
+</script>
+</body>
+</html>
